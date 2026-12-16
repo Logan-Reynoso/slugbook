@@ -1,0 +1,8 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+.playwright/
+slugbook.json*
+.env*
+.browser-test-data.json*
