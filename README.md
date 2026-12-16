@@ -1,27 +1,33 @@
 # SlugBook
 
-I made SlugBook as a campus community feed. Sign in as a demo profile, join or create a group, write a post, save it for later, and leave a comment. Switch between All posts and Saved posts, or filter to one joined group. Try it on a phone-sized window and sign out at the end.
+SlugBook started as a campus feed. The idea was simple: join a group, see what people are posting, and save what you want to come back to. This standalone demo runs without a database setup or real account.
 
-The default local profiles are **fern** and **wave**. Start with fern to see an authored sample post. Open a separate private browser window to try wave without replacing the first window’s session.
+## Try it
 
-```sh
+Use Node 24 or newer. From this repo:
+
+~~~sh
 npm ci
 npm run build
 npm start
-# Open http://127.0.0.1:4325
-# In another terminal, same directory:
+~~~
+
+Open http://127.0.0.1:4325, pick **fern**, save a post, and switch to **Saved**. Refresh; the post is still there. For a second profile, open a separate private browser window and pick **wave**.
+
+## What I worked on
+
+On the original app, I worked on sign-out, its tests, and the API and schema. This version is a React UI and Express API with its own sample data. It checks group membership before posting and revokes demo sessions on sign-out. By default one process saves data to a local JSON file. The demo profiles don't use passwords, so this isn't production auth.
+
+## Test it
+
+~~~sh
 npm test
-# Stop the app before the browser suite (it starts its own server on 4325):
 npx playwright install chromium
 npm run build
 npm run test:browser
-```
+~~~
 
-SlugBook is a React UI served with its Express API on one local origin. Group membership gates posts; authors control their own posts and comments. Likes and saves are idempotent. Data survives restarts in a JSON file written atomically by one server process. Demo sessions stay in memory, expire, and are revoked immediately on sign-out. Set BOOK_FILE to use a different data path.
-
-This is a local demo: profiles are intentionally selectable without passwords. It has no deployment, multi-process storage, moderation, upload, or recovery system. My work on the original app focused on sign-out, its tests, and iterating on the API and schema. This standalone demo has its own implementation, example data, and tests.
-
-[Demo API contract](API.md). The browser suite uses its own temporary database; it does not touch your demo data. For a compatible Chromium already installed, set `CHROMIUM_PATH` before running the browser suite.
+Stop the demo server before the browser tests. They start their own server on port 4325 using a temporary JSON file, even if you configured PostgreSQL in your shell. The browser tests cover mobile posting and sign-out, desktop keyboard navigation and reload, and recovery from a failed feed request. Set CHROMIUM_PATH if you're using a compatible local Chromium. See the [API contract](API.md).
 
 ## Optional PostgreSQL mode
 
