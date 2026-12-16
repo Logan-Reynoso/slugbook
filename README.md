@@ -2,6 +2,12 @@
 
 SlugBook started as a campus feed. The idea was simple: join a group, see what people are posting, and save what you want to come back to. This standalone demo runs without a database setup or real account.
 
+## Original demo
+
+![Original SlugBook interface: opening the comments under a group post](docs/slugbook-original-demo.gif)
+
+A five-second clip from the original SlugBook demo. It shows a group post and its comments. The standalone version below has a different interface and uses its own demo data.
+
 ## Try it
 
 Use Node 24 or newer. From this repo:
